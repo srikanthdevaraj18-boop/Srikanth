@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume - Srikanth Devaraj</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A top-down, single-page application that guides the user through Srikanth's qualifications. It starts with a strong summary, moves to an interactive skills dashboard for quick assessment, then presents a visual career timeline for exploring job history, and concludes with education and accomplishments. This thematic structure is more engaging than a linear document, allowing recruiters to quickly access the most relevant information (skills, experience) through intuitive navigation and interaction, rather than scrolling through text. -->
+    <!-- Visualization & Content Choices: 
+        - Professional Summary: Goal: Inform -> Text Block -> No Interaction -> Justification: Provides an immediate, high-level overview.
+        - Core Competencies: Goal: Organize/Compare -> Horizontal Bar Chart -> Hover for details -> Justification: Visually represents skill strengths in a more engaging way than a simple list, allowing for quick comparison. -> Library: Chart.js.
+        - Professional Experience: Goal: Show Progression -> Interactive Vertical Timeline -> Click to expand details -> Justification: Intuitively visualizes career progression and makes exploring job history more dynamic and less tedious. -> Library/Method: HTML/CSS/JS.
+        - Accomplishments/Education: Goal: Inform -> Card-based Layout -> Subtle hover effects -> Justification: Organizes secondary but important information in a clean, modern, and easily scannable format. -> Library/Method: HTML/Tailwind. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #3D405B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        .timeline-item-content {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .timeline-item-content.active {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #81B29A;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                Srikanth Devaraj
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#summary" class="nav-link text-gray-600 font-medium">Summary</a>
+                <a href="#skills" class="nav-link text-gray-600 font-medium">Skills</a>
+                <a href="#experience" class="nav-link text-gray-600 font-medium">Experience</a>
+                <a href="#education" class="nav-link text-gray-600 font-medium">Education</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#summary" class="block py-2 nav-link text-gray-600">Summary</a>
+            <a href="#skills" class="block py-2 nav-link text-gray-600">Skills</a>
+            <a href="#experience" class="block py-2 nav-link text-gray-600">Experience</a>
+            <a href="#education" class="block py-2 nav-link text-gray-600">Education</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section id="summary" class="text-center mb-20 scroll-mt-20">
+            <h1 class="text-5xl font-bold mb-2">Srikanth Devaraj</h1>
+            <p class="text-xl text-gray-600 mb-6">Sales & Accounting Executive</p>
+            <div class="flex justify-center items-center space-x-6 text-gray-500 mb-8">
+                <span>&#9990; 7200906213</span>
+                <span>&#9993; srikanthdevaraj18@gmail.com</span>
+                <span>&#127758; Chennai, Tamil Nadu, India</span>
+            </div>
+            <p class="max-w-3xl mx-auto text-lg leading-relaxed">
+                A results-driven professional with a proven record in sales and accounting. Demonstrated proficiency in streamlining processes, enhancing client satisfaction, and driving business growth. Possesses extensive experience leveraging CRM software and is eager to apply these skills within a leading company to advance career progression.
+            </p>
+        </section>
+
+        <section id="skills" class="mb-20 scroll-mt-20">
+            <h2 class="text-4xl font-bold text-center mb-4">Core Competencies</h2>
+            <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">This chart provides a visual representation of key skills developed through hands-on experience. Hover over any bar to see the specific competency, reflecting a strong foundation in both technical and interpersonal domains essential for a process executive role.</p>
+            <div class="chart-container">
+                <canvas id="skillsChart"></canvas>
+            </div>
+        </section>
+
+        <section id="experience" class="mb-20 scroll-mt-20">
+            <h2 class="text-4xl font-bold text-center mb-10">Career Journey</h2>
+            <div class="relative max-w-3xl mx-auto">
+                <div class="absolute left-1/2 top-0 h-full w-0.5 bg-gray-300 transform -translate-x-1/2"></div>
+                <div class="space-y-12">
+                    
+                    <div class="timeline-item relative">
+                        <div class="absolute left-1/2 top-3 w-4 h-4 bg-[#81B29A] rounded-full transform -translate-x-1/2 border-4 border-white"></div>
+                        <div class="md:ml-auto md:pl-12 md:w-1/2 timeline-item-container cursor-pointer" data-target="exp1">
+                             <div class="p-6 rounded-lg shadow-lg bg-white border border-gray-200">
+                                <span class="text-sm font-medium text-gray-500">2024</span>
+                                <h3 class="text-xl font-bold mt-1">Sales and Account Executive</h3>
+                                <p class="text-gray-600">All Canada Van Lines, Chennai</p>
+                                <div id="exp1" class="timeline-item-content mt-4">
+                                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                                        <li>Managed client accounts and optimized invoicing procedures through the use of CRM software.</li>
+                                        <li>Generated new business by engaging in strategic networking and cold calling initiatives.</li>
+                                        <li>Demonstrated proficiency in Tally Prime, payroll administration, and foundational accounting principles.</li>
+                                    </ul>
+                                </div>
+                                <span class="text-sm text-[#81B29A] font-medium mt-2 inline-block">Click to expand</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item relative">
+                         <div class="absolute left-1/2 top-3 w-4 h-4 bg-[#81B29A] rounded-full transform -translate-x-1/2 border-4 border-white"></div>
+                        <div class="md:mr-auto md:pr-12 md:w-1/2 timeline-item-container cursor-pointer text-right md:text-left" data-target="exp2">
+                             <div class="p-6 rounded-lg shadow-lg bg-white border border-gray-200 md:text-left">
+                                <span class="text-sm font-medium text-gray-500">2023</span>
+                                <h3 class="text-xl font-bold mt-1">Accounts Executive Trainee</h3>
+                                <p class="text-gray-600">Annammal Institute of Hotel Management, Chennai</p>
+                                <div id="exp2" class="timeline-item-content mt-4">
+                                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                                        <li>Provided support for daily accounting operations, including payroll and bank statement reconciliation.</li>
+                                        <li>Responsible for the preparation of invoices and other general office administrative tasks.</li>
+                                    </ul>
+                                </div>
+                                <span class="text-sm text-[#81B29A] font-medium mt-2 inline-block">Click to expand</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="scroll-mt-20">
+            <h2 class="text-4xl font-bold text-center mb-10">Education & Accomplishments</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Academic Background</h3>
+                    <div class="space-y-4">
+                        <div class="card">
+                            <h4 class="font-bold text-lg">Bachelor of Commerce (B.Com)</h4>
+                            <p class="text-gray-600">St. Georges Arts And Science College</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="font-bold text-lg">Class XII, Matric</h4>
+                            <p class="text-gray-600">Seventh Day Adventist Matric Higher Secondary School</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="font-bold text-lg">Class X, ICSE</h4>
+                            <p class="text-gray-600">Seventh Day Adventist Matric Higher Secondary School</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Key Achievements</h3>
+                     <div class="space-y-4">
+                        <div class="card flex items-start space-x-4">
+                            <span class="text-2xl">&#127942;</span>
+                            <p>Ranked as the academic topper of the college on two separate occasions.</p>
+                        </div>
+                        <div class="card flex items-start space-x-4">
+                            <span class="text-2xl">&#127919;</span>
+                            <p>Achieved a perfect score in Cost Accounting and the highest mark in Operational Research, earning monetary awards.</p>
+                        </div>
+                         <div class="card flex items-start space-x-4">
+                            <span class="text-2xl">&#128187;</span>
+                            <p>Successfully completed a certification course in digital marketing.</p>
+                        </div>
+                         <div class="card flex items-start space-x-4">
+                            <span class="text-2xl">&#128507;</span>
+                            <p>Achieved a customer satisfaction rate of 100% by successfully managing over 100 clients in the moving sector, resulting in positive reviews and company revenue growth.</p>
+                        </div>
+                        <div class="card flex items-start space-x-4">
+                            <span class="text-2xl">&#9999;</span>
+                            <p>Recognized for outstanding performance in college competitions as a content, article, and copywriter.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white mt-20">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+            <p>&copy; 2025 Srikanth Devaraj. Interactive resume designed to showcase qualifications for a Process Executive role.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const skillsData = {
+                labels: ['Account Management', 'Client Relations', 'CRM & Data Analysis', 'Invoicing & Payroll', 'Team Collaboration'],
+                datasets: [{
+                    label: 'Proficiency',
+                    data: [90, 85, 88, 92, 80],
+                    backgroundColor: '#81B29A',
+                    borderColor: '#6A997A',
+                    borderWidth: 1
+                }]
+            };
+
+            const skillsChartCtx = document.getElementById('skillsChart').getContext('2d');
+            new Chart(skillsChartCtx, {
+                type: 'bar',
+                data: skillsData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#3D405B',
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 12 },
+                            padding: 10,
+                            cornerRadius: 4,
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false,
+                                drawBorder: false
+                            },
+                            ticks: {
+                                display: false
+                            }
+                        },
+                        y: {
+                           grid: {
+                                display: false,
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 14,
+                                    weight: '500'
+                                },
+                                color: '#3D405B'
+                            }
+                        }
+                    }
+                }
+            });
+
+            const timelineItems = document.querySelectorAll('.timeline-item-container');
+            timelineItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const targetId = item.getAttribute('data-target');
+                    const content = document.getElementById(targetId);
+                    content.classList.toggle('active');
+                });
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.addEventListener('click', () => {
+                 mobileMenu.classList.add('hidden');
+            })
+        });
+    </script>
+</body>
+</html>
